@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estudo para Casais - A Coragem de Iniciar um Casamento Imperfeito</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+.root{padding:1.25rem;border-radius:22px;background:linear-gradient(135deg,#FFF7ED 0%,#FEF3C7 32%,#ECFDF5 68%,#EFF6FF 100%);position:relative;overflow:hidden}
+.root:before{content:"";position:absolute;inset:-80px auto auto -80px;width:210px;height:210px;background:rgba(251,146,60,.18);border-radius:50%;filter:blur(2px)}
+.root:after{content:"";position:absolute;right:-70px;bottom:-90px;width:240px;height:240px;background:rgba(45,212,191,.16);border-radius:50%;filter:blur(2px)}
+.root>*{position:relative;z-index:1}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;padding:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:18px;box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.nav-btn{font-size:13px;padding:9px 15px;border-radius:999px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.72);color:#475569;cursor:pointer;transition:all .18s;font-family:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.nav-btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 8px 18px rgba(15,23,42,.09)}
+.nav-btn.active{background:linear-gradient(135deg,#F97316,#F59E0B);border-color:transparent;color:white;font-weight:700;box-shadow:0 10px 22px rgba(249,115,22,.28)}
+.panel{display:none;animation:fadeIn .22s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+
+.section-title{font-size:20px;font-weight:800;color:#0F172A;margin-bottom:10px;letter-spacing:-.02em}
+.muted{font-size:13.5px;color:#475569;margin-bottom:16px;line-height:1.65;background:rgba(255,255,255,.52);padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.65)}
+
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:18px 20px;margin-bottom:12px;box-shadow:0 12px 28px rgba(15,23,42,.08);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(15,23,42,.12);border-color:rgba(249,115,22,.32)}
+.card-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.card-row{grid-template-columns:1fr}.root{padding:.9rem}.nav{padding:8px}.nav-btn{width:100%;text-align:left}}
+
+.badge{display:inline-block;font-size:11px;padding:5px 12px;border-radius:999px;font-weight:800;margin-bottom:8px;letter-spacing:.02em;text-transform:uppercase}
+.b-rust{background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74}
+.b-sage{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.b-amber{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+
+.card h4{font-size:15px;font-weight:800;color:#0F172A;margin-bottom:0;letter-spacing:-.01em}
+.title-spacer{height:14px}
+.card p{font-size:13.5px;color:#475569;line-height:1.65}
+
+.reveal-btn{font-size:12.5px;padding:8px 13px;border-radius:999px;border:none;background:linear-gradient(135deg,#0EA5E9,#14B8A6);color:white;cursor:pointer;margin-top:12px;font-family:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;transition:all .18s;font-weight:700;box-shadow:0 8px 16px rgba(14,165,233,.2)}
+.reveal-btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(14,165,233,.26)}
+.hidden-answer{display:none;margin-top:12px;padding:13px 15px;background:linear-gradient(135deg,#FFFFFF,#F8FAFC);border-radius:17px;font-size:13.5px;color:#334155;line-height:1.65;border:1px solid rgba(148,163,184,.25)}
+.hidden-answer.visible{display:block}
+.hidden-answer .answer-label{display:inline-block;margin-bottom:14px}
+.hidden-answer .answer-label{display:block;margin-top:4px;margin-bottom:12px}
+
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.t-tab{padding:11px 9px;text-align:center;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.8);color:#475569;background:rgba(255,255,255,.65);transition:all .18s;line-height:1.4;border-radius:16px;box-shadow:0 6px 14px rgba(15,23,42,.05)}
+.t-tab.active{background:linear-gradient(135deg,#22C55E,#14B8A6);color:white;font-weight:800;box-shadow:0 12px 22px rgba(20,184,166,.22)}
+.t-tab:hover:not(.active){background:#fff;transform:translateY(-1px)}
+
+.topic-panel{display:none;animation:fadeIn .22s ease}
+.topic-panel.active{display:block}
+
+.verse-box{border-left:5px solid #F59E0B;padding:14px 17px;margin:14px 0;border-radius:18px;background:rgba(255,251,235,.86);box-shadow:0 10px 24px rgba(146,64,14,.08)}
+.verse-text{font-family:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:15px;color:#334155;font-style:italic;line-height:1.7;margin-bottom:6px}
+.verse-ref{font-size:11px;color:#92400E;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.verse-note{font-size:13.5px;color:#475569;margin-top:8px;padding-top:8px;border-top:1px solid rgba(245,158,11,.24);line-height:1.65}
+
+.concept-box{background:rgba(255,255,255,.78);border-radius:22px;padding:17px 18px;margin-bottom:14px;border:1px solid rgba(255,255,255,.85);box-shadow:0 12px 28px rgba(15,23,42,.08)}
+.concept-box .c-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#0EA5E9;margin-bottom:8px;font-weight:900}
+.concept-box p{font-size:13.8px;color:#334155;line-height:1.75}
+.concept-box p+p{margin-top:8px}
+
+.q-list{list-style:none}
+.q-item{padding:12px 14px 12px 46px;border-radius:18px;font-size:13.5px;color:#0F172A;position:relative;margin-bottom:7px;transition:all .16s;line-height:1.65;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.72)}
+.q-item:hover{background:#fff;transform:translateX(2px)}
+.q-num{position:absolute;left:13px;top:12px;width:23px;height:23px;border-radius:50%;background:linear-gradient(135deg,#F97316,#F59E0B);font-size:11px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;line-height:20px;text-align:center;box-shadow:0 5px 12px rgba(249,115,22,.25)}
+
+.desarm-tempo{font-size:11px;color:#0EA5E9;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;display:block;font-weight:900}
+.desarm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.desarm-grid{grid-template-columns:1fr}}
+
+.acc-item{border:1px solid rgba(255,255,255,.82);border-radius:22px;margin-bottom:10px;overflow:hidden;background:rgba(255,255,255,.78);box-shadow:0 12px 26px rgba(15,23,42,.08)}
+.acc-header{padding:15px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;background:rgba(255,255,255,.65);transition:background .15s}
+.acc-header:hover{background:#fff}
+.acc-icon{font-size:20px;color:#22C55E;flex-shrink:0}
+.acc-title{flex:1;font-size:14px;font-weight:800;color:#0F172A}
+.acc-chev{font-size:16px;color:#64748B;transition:transform .25s}
+.acc-item.open .acc-chev{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-item.open .acc-body{max-height:800px}
+.acc-content{padding:0 18px 18px;border-top:1px solid rgba(148,163,184,.18);padding-top:14px}
+.acc-content p,.acc-content ol{font-size:13.5px;color:#475569;line-height:1.75}
+
+.progress-bar{height:7px;background:rgba(255,255,255,.75);border-radius:999px;margin-top:16px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(15,23,42,.08)}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F97316,#F59E0B,#22C55E);transition:width .3s}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(148,163,184,.28);color:#475569;margin:0 4px 4px 0;background:rgba(255,255,255,.75)}
+
+:root{--color-text-tertiary:#64748B;--color-text-secondary:#475569;--color-text-primary:#0F172A;--color-background-secondary:#F8FAFC;--font-sans:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#FFF7ED}
+body{margin:0;min-width:0;overflow-x:hidden;background:#FFF7ED;color:#0F172A}
+button,input,textarea,select{font:inherit}
+@media(max-width:768px){
+  .root{width:100%;min-height:100vh;border-radius:0;padding:14px 12px;overflow-x:hidden}
+  .nav{display:grid;grid-template-columns:1fr;gap:7px;position:sticky;top:0;z-index:5;margin-left:-2px;margin-right:-2px}
+  .nav-btn{width:100%;text-align:left;white-space:normal;line-height:1.35;padding:11px 13px;font-size:13px}
+  .section-title{font-size:18px;line-height:1.25}
+  .muted,.concept-box p,.card p,.q-item,.verse-note,.hidden-answer{font-size:14px;line-height:1.65}
+  .card-row{grid-template-columns:1fr;gap:11px}
+  .card,.concept-box,.verse-box,.acc-item{border-radius:18px;padding:15px}
+  .topic-grid{grid-template-columns:1fr;gap:7px}
+  .t-tab{text-align:left;font-size:13px;padding:12px 13px;border-radius:15px}
+  .q-item{padding:12px 12px 12px 44px}
+  .desarm-grid{grid-template-columns:1fr}
+  .acc-header{padding:14px 15px;align-items:flex-start}
+  .acc-title{line-height:1.35}
+  .reveal-btn{width:100%;justify-content:center;display:inline-flex;align-items:center;gap:6px}
+}
+@media(max-width:380px){
+  .root{padding:12px 10px}
+  .card,.concept-box,.verse-box,.acc-item{padding:14px 13px}
+}
+
+
+.site-footer{margin-top:24px;padding:12px 16px;text-align:center;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 10px 22px rgba(15,23,42,.06);color:#334155}
+.site-footer strong{display:block;font-size:11px;font-weight:800;color:#0F172A;letter-spacing:.01em}
+.site-footer span{display:block;margin-top:3px;font-size:10px;font-weight:700;color:#64748B}
+@media(max-width:768px){.site-footer{border-radius:16px;margin-top:18px;padding:10px 12px}}
+
+.root > h2.sr-only{display:block;font-size:clamp(24px,3.2vw,40px);line-height:1.22;font-weight:850;letter-spacing:-.035em;color:#0F172A;margin:0 0 22px 0;max-width:980px}
+@media(max-width:768px){.root > h2.sr-only{font-size:clamp(23px,7vw,34px);line-height:1.16;margin-bottom:18px}}
+
+</style>
+</head>
+<body>
+<div class="root">
+<h2 class="sr-only">Dashboard: A Coragem de Iniciar um Casamento Imperfeito, estudo bíblico para jovens casais</h2>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showPanel('abertura', this)">Dinâmica: Será que é você?</button>
+  <button class="nav-btn" onclick="showPanel('intro', this)">Introdução</button>
+  <button class="nav-btn" onclick="showPanel('topicos', this)">Tópicos</button>
+  <button class="nav-btn" onclick="showPanel('desarm', this)">Desarmamento a dois</button>
+  <button class="nav-btn" onclick="showPanel('conclusao', this)">Conclusão</button>
+</div>
+
+<!-- ══ ABERTURA ══ -->
+<div id="panel-abertura" class="panel active">
+  <div class="section-title">Dinâmica: Será que é você?</div>
+  <p class="muted">Cada participante lê os cartões em silêncio e marca quais reconhece em si. Depois, o casal compartilha entre si, não para o grupo. Clique em "ver reflexão" para revelar a pergunta de aprofundamento.</p>
+
+  <div class="card-row" id="quem-grid"></div>
+</div>
+
+<!-- ══ INTRODUÇÃO ══ -->
+<div id="panel-intro" class="panel">
+  <div class="section-title">A vitrine e o veneno silencioso</div>
+  <div class="concept-box">
+    <div class="c-label">Contexto</div>
+    <p>Brené Brown se tornou uma das pesquisadoras mais conhecidas sobre vulnerabilidade, vergonha, coragem e pertencimento. Em <em>A Coragem de Ser Imperfeito</em>, ela apresenta achados de suas pesquisas qualitativas sobre como a vergonha, o medo da exposição e os escudos emocionais impedem relações profundas.</p>
+    <p>Este estudo usa o livro como ponto de diálogo porque ele se tornou um best-seller sobre vulnerabilidade e oferece uma linguagem acessível para temas que aparecem no casamento: medo, culpa, comparação, perfeccionismo, limites emocionais e necessidade de pertencimento.</p>
+    <p>É importante esclarecer: <em>A Coragem de Ser Imperfeito</em> não é um livro cristão. Suas categorias não substituem a Escritura, a teologia bíblica, o aconselhamento pastoral nem análises clínicas sobre limites emocionais. Aqui, suas contribuições são recebidas como ponto de observação humana e lidas criticamente à luz do Evangelho.</p>
+    <p>A partir desse diálogo, uma pergunta se torna inevitável: por que tantos casais, inclusive cristãos, sentem tanta dificuldade de admitir fragilidade, medo e insuficiência? Parte da resposta está no roteiro cultural que recebemos.</p>
+    <p>Esse roteiro diz: o casamento deve parecer uma vitrine. Precisão absoluta. Cada peça encaixada sem atrito. Assim nasce uma mentalidade binária: ou o relacionamento é um conto de fadas sem fissura, ou é um fracasso total. Brilhante por fora. Extremamente frágil por dentro.</p>
+  </div>
+  <div class="verse-box">
+    <div class="verse-text">"Porque todos pecaram e destituídos estão da glória de Deus."</div>
+    <div class="verse-ref">Romanos 3.23</div>
+    <div class="verse-note">A imperfeição não é falha de caráter, é a condição humana. O evangelho começa exatamente aqui. A Bíblia não apresenta casamentos perfeitos: apresenta casamentos reais que Deus habita.</div>
+  </div>
+  <ul class="q-list">
+    <li class="q-item"><span class="q-num">1</span>O que as pessoas de fora "enxergam" no casamento de vocês? Essa imagem corresponde à realidade?</li>
+    <li class="q-item"><span class="q-num">2</span>Existe alguma área onde vocês mantêm uma "vitrine", para a família, para a igreja, para as redes sociais?</li>
+  </ul>
+</div>
+
+<!-- ══ TÓPICOS ══ -->
+<div id="panel-topicos" class="panel">
+  <div class="topic-grid">
+    <div class="t-tab active" onclick="showTopic(0, this)">1. Escassez</div>
+    <div class="t-tab" onclick="showTopic(1, this)">2. Entorpecimento</div>
+    <div class="t-tab" onclick="showTopic(2, this)">3. Perfeccionismo</div>
+    <div class="t-tab" onclick="showTopic(3, this)">4. Culpa e Vergonha</div>
+    <div class="t-tab" onclick="showTopic(4, this)">5. Aliança Sagrada</div>
+  </div>
+
+  <div id="topic-0" class="topic-panel active">
+    <div class="concept-box">
+      <div class="c-label">Tópico 1, Conceito</div>
+      <p>A "escassez" não é só financeira. É o sentimento de insuficiência que leva à frustração e à culpa, e pode erguer escudos que afastam a intimidade.</p>
+      <p>A cultura da escassez diz: você é o que produz. Quando o casamento entra nessa lógica, ele se torna mais uma área de performance do que um espaço de pertencimento. O cônjuge vira avaliador, e a vulnerabilidade, um risco inaceitável.</p>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"Não vos conformeis com este século, mas transformai-vos pela renovação do vosso entendimento."</div>
+      <div class="verse-ref">Romanos 12.2</div>
+      <div class="verse-note">Nadar contra a corrente cultural da escassez é um ato espiritual. O evangelho não é performance, é graça. Você não precisa merecer o amor do cônjuge. Você não precisa merecer o amor de Deus.</div>
+    </div>
+    <ul class="q-list">
+      <li class="q-item"><span class="q-num">1</span>Em quais momentos você se sente "insuficiente" dentro do casamento?</li>
+      <li class="q-item"><span class="q-num">2</span>A sensação de "não fazer o suficiente" vem de dentro de você ou das expectativas do outro?</li>
+      <li class="q-item"><span class="q-num">3</span>Como a cultura da produtividade afeta a forma como vocês se avaliam como casal?</li>
+    </ul>
+    <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+  </div>
+
+  <div id="topic-1" class="topic-panel">
+    <div class="concept-box">
+      <div class="c-label">Tópico 2, Conceito</div>
+      <p>Brené Brown descobre algo desconcertante: não é possível anestesiar seletivamente as emoções. Quando usamos trabalho, celular, TV ou hiperatividade para não sentir o que é difícil, anestesiamos também a capacidade de amar profundamente e de sentir alegria genuína.</p>
+      <p>O entorpecimento é o mecanismo pelo qual casais ficam "lado a lado" por anos sem de fato se encontrarem. A presença física não garante a presença emocional. Casais que "coexistem" sem se ver estão praticando o entorpecimento.</p>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"Guardai o vosso coração mais do que tudo o que se guarda, porque dele procedem as fontes da vida."</div>
+      <div class="verse-ref">Provérbios 4.23</div>
+      <div class="verse-note">Guardar o coração, no contexto conjugal, não é fechá-lo, é mantê-lo desperto e presente. O entorpecimento não protege o coração: ele o apaga devagar.</div>
+    </div>
+    <ul class="q-list">
+      <li class="q-item"><span class="q-num">1</span>Como você entorpece nos dias difíceis? (Celular, trabalho, TV, humor, silêncio?)</li>
+      <li class="q-item"><span class="q-num">2</span>Quando seu cônjuge parece distante, qual é a sua reação automática?</li>
+      <li class="q-item"><span class="q-num">3</span>Existe algum sentimento que vocês têm evitado nomear juntos?</li>
+    </ul>
+    <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+  </div>
+
+  <div id="topic-2" class="topic-panel">
+    <div class="concept-box">
+      <div class="c-label">Tópico 3, Conceito</div>
+      <p>O perfeccionismo não é busca saudável pela excelência. Neurologicamente, atua como mecanismo de defesa contra o medo da rejeição. Brené Brown descreve como <em>um escudo de 20 toneladas</em>: carregamos esse peso para não sermos vistos como falhos, mas o escudo não é seletivo. Ao nos blindarmos contra a vergonha, bloqueamos amor, empatia e alegria.</p>
+      <p>O mais corrosivo é o <strong>perfeccionismo orientado para o outro</strong>: a pessoa não apenas quer ser impecável, exige que o cônjuge entregue um roteiro de cinema todos os dias. Quando ele inevitavelmente age como ser humano normal, isso é interpretado como ofensa pessoal.</p>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"O amor é sofredor, é benigno; o amor não é invejoso; o amor não trata com leviandade, não se ensoberbece."</div>
+      <div class="verse-ref">1 Coríntios 13.4</div>
+      <div class="verse-note">O amor bíblico não exige perfeição, ele sofre junto, suporta junto, permanece junto. O perfeccionismo exige. O amor persevera. São movimentos opostos.</div>
+    </div>
+    <ul class="q-list">
+      <li class="q-item"><span class="q-num">1</span>Em quais áreas você aplica perfeccionismo ao seu cônjuge, consciente ou não?</li>
+      <li class="q-item"><span class="q-num">2</span>Qual padrão irreal você carregou da infância sobre como um casamento deveria parecer?</li>
+      <li class="q-item"><span class="q-num">3</span>Buscar o casamento perfeito é como construir uma casa de vidro. O que acontece na primeira tempestade?</li>
+    </ul>
+    <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+  </div>
+
+  <div id="topic-3" class="topic-panel">
+    <div class="concept-box">
+      <div class="c-label">Tópico 4, Conceito</div>
+      <p><strong>Culpa</strong> foca no comportamento: <em>"Eu fiz algo ruim."</em> É desconfortável mas útil, impulsiona o pedido de desculpas e o ajuste de rota. <strong>Vergonha</strong> foca na identidade: <em>"Eu sou ruim. Sou irremediavelmente defeituoso."</em></p>
+      <p>Quando a vergonha é ativada, a parte frontal do cérebro, responsável por lógica e empatia, basicamente desliga. A amígdala assume: luta, fuga ou paralisia. É por isso que a briga sobre a toalha molhada termina em "você nunca" e "você sempre". A vergonha precisa de três condições para crescer: <em>segredo, silêncio e julgamento</em>. O antídoto é nomear em voz alta.</p>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"Portanto, agora já não há nenhuma condenação para os que estão em Cristo Jesus."</div>
+      <div class="verse-ref">Romanos 8.1</div>
+      <div class="verse-note">A vergonha diz: "Você é um fracasso". O evangelho responde: "Não há condenação". A identidade cristã não se constrói sobre o desempenho conjugal, mas sobre a graça. Isso muda a gramática dos conflitos.</div>
+    </div>
+    <ul class="q-list">
+      <li class="q-item"><span class="q-num">1</span>Você consegue identificar um conflito recente onde o que parecia ser sobre "o problema" era, na verdade, sobre vergonha?</li>
+      <li class="q-item"><span class="q-num">2</span>Qual frase do seu cônjuge tende a ativar sua vergonha mais rapidamente?</li>
+      <li class="q-item"><span class="q-num">3</span>Como seria comunicar "estou me sentindo como um fracasso agora" em vez de contra-atacar?</li>
+    </ul>
+    <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+  </div>
+
+  <div id="topic-4" class="topic-panel">
+    <div class="concept-box">
+      <div class="c-label">Tópico 5, Conceito</div>
+      <p>Algumas leituras relacionais falam do vínculo conjugal como uma espécie de <em>terceira entidade</em>: não apenas o marido, nem apenas a esposa, mas o espaço vivo criado entre os dois. Para nós, cristãos, esse espaço sagrado não é uma entidade autônoma: é a própria presença de Cristo no casamento, exercendo sua vontade sobre o casal.</p>
+      <p>Por isso, cuidar da aliança é mais do que preservar harmonia emocional. É submeter desejos, feridas, expectativas e decisões à centralidade de Cristo. Quando atacamos a identidade do cônjuge, não ferimos apenas uma pessoa: contaminamos o espaço onde Cristo deve governar com graça, verdade, perdão e serviço.</p>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"E ele é antes de todas as coisas, e todas as coisas subsistem por ele."</div>
+      <div class="verse-ref">Colossenses 1.17</div>
+      <div class="verse-note">Cristo não é apenas um recurso espiritual para momentos de crise. Ele é o centro que sustenta todas as coisas, inclusive a vida conjugal, as decisões, os limites, os afetos e a direção do casal.</div>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"Buscai primeiro o Reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas."</div>
+      <div class="verse-ref">Mateus 6.33</div>
+      <div class="verse-note">A centralidade de Cristo reorganiza prioridades. O casamento cristão não começa no desejo individual de felicidade, mas na submissão comum à vontade de Deus.</div>
+    </div>
+    <div class="verse-box">
+      <div class="verse-text">"A palavra de Cristo habite em vós abundantemente, em toda a sabedoria."</div>
+      <div class="verse-ref">Colossenses 3.16</div>
+      <div class="verse-note">Quando a Palavra de Cristo habita o casal, ela passa a formar a linguagem, o perdão, a escuta, os limites e a maneira como marido e esposa discernem a vontade de Deus juntos.</div>
+    </div>
+    <ul class="q-list">
+      <li class="q-item"><span class="q-num">1</span>Como vocês cuidam ativamente do "espaço entre vocês", ou ele tem sido negligenciado?</li>
+      <li class="q-item"><span class="q-num">2</span>Em quais momentos vocês se fundiram de forma não saudável? (Perdendo identidade, fronteiras, amizades próprias?)</li>
+      <li class="q-item"><span class="q-num">3</span>Se o casamento de vocês fosse um testemunho do amor de Cristo, o que seria preciso mudar?</li>
+    </ul>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+  </div>
+</div>
+
+<!-- ══ DINÂMICAS ══ -->
+<div id="panel-desarm" class="panel">
+  <div class="section-title">Desarmamento a dois</div>
+  <p class="muted">Para momentos de paz, não durante o conflito. Faça no particular, com intenção e sem pressa.</p>
+
+  <div id="desarm-list"></div>
+</div>
+
+<!-- ══ CONCLUSÃO ══ -->
+<div id="panel-conclusao" class="panel">
+  <div class="section-title">O vidro que trina é onde a luz entra</div>
+  <div class="concept-box">
+    <div class="c-label">Síntese</div>
+    <p>O perfeccionismo promete o que não pode entregar: amor sem risco, intimidade sem exposição, casamento sem imperfeição. O escudo de 20 toneladas nos protege da vergonha e, ao mesmo tempo, nos aprisiona longe de tudo que torna o casamento valioso.</p>
+    <p>A alternativa não é mediocridade. É a vulnerabilidade corajosa, a disposição de ser visto como incompleto pela mesma pessoa que você escolheu para a vida. Isso é, segundo Brené Brown e segundo a Bíblia, o único caminho real para a intimidade.</p>
+  </div>
+  <div class="verse-box">
+    <div class="verse-text">"Suportai-vos uns aos outros, e perdoai-vos uns aos outros, se alguém tiver queixa contra outro; assim como Cristo vos perdoou, assim fazei vós também."</div>
+    <div class="verse-ref">Colossenses 3.13</div>
+    <div class="verse-note">Suportar não é aguentar em silêncio. É carregar junto. O casamento imperfeito que sabe se perdoar é, paradoxalmente, o mais sólido.</div>
+  </div>
+  <div class="card" style="border-style:dashed;margin-top:20px">
+    <div class="c-label" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:12px">Compromisso do casal, para assinar juntos</div>
+    <p style="font-family:'Inter','Manrope','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-style:italic;font-size:14px;color:var(--color-text-secondary);line-height:1.8">Nós, _________________________ e _________________________, escolhemos ser imperfeitos juntos. Comprometemo-nos a baixar o escudo quando a vergonha aparecer, a proteger o espaço sagrado entre nós, e a lembrar que fomos amados antes de sermos suficientes.</p>
+  </div>
+</div>
+
+<footer class="site-footer" aria-label="Rodapé">
+  <strong>Primeira Igreja Batista de Teresópolis</strong>
+  <span>Ministério de Família</span>
+</footer>
+</div>
+
+<script>
+const cards=[
+  {badge:"Ambos",cls:"b-amber",title:"Comparação com outros casais",body:"A vida dos outros parece mais organizada e romântica, e isso gera insatisfação constante com o próprio casamento. Será que é você?",q:"Qual casal vocês tendem a usar como régua do que o casamento de vocês deveria ser?"},
+  {badge:"Marido",cls:"b-rust",title:"Não ser percebido como fraco",body:"Vive sob pressão constante de nunca demonstrar vulnerabilidade ou incerteza. A força é identidade. Será que é você?",q:"Quando foi a última vez que você admitiu ao seu cônjuge que estava com medo ou incerto?"},
+  {badge:"Ambos",cls:"b-amber",title:"Medo de decepcionar a família",body:"As expectativas de pais, sogros ou comunidade pesam mais do que a vontade do próprio casal. Será que é você?",q:"Qual decisão de vocês foi mais influenciada pelo 'o que vão pensar' do que pelo que realmente queriam?"},
+  {badge:"Mulher",cls:"b-sage",title:"Aparência impecável",body:"A vergonha dita normas de perfeição estética. O medo de não ser julgado pelo que parece é constante. Será que é você?",q:"Existe alguma área da sua aparência ou da casa onde você sente que está sempre sendo avaliada?"},
+  {badge:"Ambos",cls:"b-amber",title:"Perfeição espiritual",body:"A sensação de que um casal cristão 'de verdade' não tem crises, dúvidas ou conflitos sérios. Será que é você?",q:"Vocês já sentiram vergonha de crises no casamento por estarem em um contexto de fé?"},
+  {badge:"Marido",cls:"b-rust",title:"Controle e produtividade",body:"O valor próprio é atrelado ao sucesso e ao padrão de 'prover e proteger', sem falhas aceitas. Será que é você?",q:"Você consegue descansar sem culpa? O que acontece internamente quando você 'não produz'?"},
+  {badge:"Mulher",cls:"b-sage",title:"Apressar-se para agradar",body:"A busca por ser quem dá conta de tudo para evitar críticas. O medo da decepção governa as escolhas. Será que é você?",q:"O que acontece dentro de você quando você sente que decepcionou alguém importante?"},
+  {badge:"Ambos",cls:"b-amber",title:"Intimidade como desempenho",body:"A sensação de que o amor deve ser provado por atos, presentes ou performances, não simplesmente existir. Será que é você?",q:"Você se sente amado(a) mesmo nos dias em que ninguém 'fez nada especial'?"},
+  {badge:"Marido",cls:"b-rust",title:"Resolver antes de sentir",body:"Dificuldade de apenas ouvir sem querer 'consertar' o problema. Emoção vira missão imediata. Será que é você?",q:"O que impede você de simplesmente ficar presente com o sofrimento do seu cônjuge sem agir?"},
+  {badge:"Mulher",cls:"b-sage",title:"Silêncio como proteção",body:"Engolir frustrações para 'não criar confusão'. O silêncio parece amor, mas acumula ressentimento. Será que é você?",q:"Existe algo que você parou de falar porque acredita que 'não vai adiantar'?"},
+];
+
+const desarms=[
+  {num:"01",title:"A frase de baixar o escudo",tempo:"10 min · semanal",body:"Juntos, criem uma palavra-código que significa: estou com o escudo levantado e preciso de segurança, não de julgamento. O acordo: ao ouvir a palavra, ambos param, respiram e escutam antes de responder.",steps:["Escolham a palavra juntos agora","Pratiquem dizê-la em voz alta, sem conflito real","Acordem o que cada um fará ao ouvir"]},
+  {num:"02",title:"A gratidão nomeada",tempo:"5 min · diário",body:"Antes de dormir, cada cônjuge completa em voz alta: 'Hoje eu te agradeço por ______.' Não um elogio genérico, um ato específico do dia. Combate o que Brené Brown chama de 'alegria como mau presságio'."},
+  {num:"04",title:"A conversa da vergonha",tempo:"15 min · quando necessário",body:"Após o conflito esfriar, cada cônjuge tenta identificar e compartilhar: 'Quando você disse ______, o que ativou em mim não foi raiva, foi vergonha. Eu me senti ______.' O outro escuta sem interromper e responde apenas: 'Obrigado por me contar isso.'"},
+  {num:"05",title:"A carta das imperfeições",tempo:"30 min · uma vez · fundacional",body:"Cada cônjuge escreve uma carta selada para o outro. Abram no aniversário ou na próxima crise grave.",steps:["Uma imperfeição sua que você pede que o outro aprenda a amar","Uma imperfeição do outro que você escolhe acolher, não consertar","Uma promessa de como vai baixar o escudo quando a vergonha aparecer","Uma frase de bênção sobre o casamento imperfeito e sagrado de vocês"]},
+  {num:"03",title:"A auditoria da presença de Cristo no casamento",tempo:"20 min · mensal",body:"Uma vez por mês, cada um responde separadamente, depois compartilham. A proposta é sair de frases genéricas e identificar atitudes concretas: o que afastou o casal da vontade de Cristo, o que aproximou os dois da graça, e qual prática será assumida no próximo mês.",steps:["Reconheçam uma atitude concreta que feriu a presença de Cristo entre vocês este mês: uma palavra dura, uma omissão, um silêncio punitivo, uma comparação, uma cobrança injusta ou uma fuga emocional.","Nomeiem uma atitude concreta que fortaleceu a comunhão: pedido de perdão, escuta sem defesa, oração juntos, serviço prático, conversa honesta ou cuidado intencional.","Escolham uma prática simples para o próximo mês: uma conversa semanal sem celular, uma oração breve antes de dormir, um pedido de perdão não adiado, um gesto de serviço ou uma decisão tomada juntos diante de Deus.","Orem juntos pedindo que Cristo governe o casamento de vocês, corrija o que precisa ser corrigido e proteja aquilo que Ele está formando no casal."]},
+];
+
+function buildCards(){
+  const g=document.getElementById('quem-grid');
+  cards.forEach((c,i)=>{
+    const d=document.createElement('div');
+    d.className='card';
+    d.innerHTML=`<h4>${c.title}</h4><div class="title-spacer" aria-hidden="true"></div><p>${c.body}</p><button class="reveal-btn" onclick="revealQ(${i})"><i class="ti ti-eye" aria-hidden="true"></i> ver resposta e reflexão</button><div class="hidden-answer" id="qa-${i}"><span class="badge ${c.cls} answer-label">${c.badge}</span>${c.q}</div>`;
+    g.appendChild(d);
+  });
+}
+
+function revealQ(i){
+  const el=document.getElementById('qa-'+i);
+  const btn=el.previousElementSibling;
+  if(el.classList.contains('visible')){
+    el.classList.remove('visible');
+    btn.innerHTML='<i class="ti ti-eye" aria-hidden="true"></i> ver resposta e reflexão';
+  } else {
+    el.classList.add('visible');
+    btn.innerHTML='<i class="ti ti-eye-off" aria-hidden="true"></i> ocultar';
+  }
+}
+
+function buildDesarms(){
+  const list=document.getElementById('desarm-list');
+  const grid=document.createElement('div');
+  grid.className='desarm-grid';
+  desarms.forEach((d,i)=>{
+    const c=document.createElement('div');
+    c.className='acc-item';
+    let stepsHtml='';
+    if(d.steps) stepsHtml=`<ol style="margin:10px 0 0 18px;font-size:13px;color:var(--color-text-secondary);line-height:1.8">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+    c.innerHTML=`<div class="acc-header" onclick="toggleAcc(this)"><i class="ti ti-leaf acc-icon" aria-hidden="true"></i><span class="acc-title">${d.num}, ${d.title}</span><i class="ti ti-chevron-down acc-chev" aria-hidden="true"></i></div><div class="acc-body"><div class="acc-content"><span class="desarm-tempo">${d.tempo}</span><p>${d.body}</p>${stepsHtml}</div></div>`;
+    list.appendChild(c);
+  });
+}
+
+function toggleAcc(header){
+  const item=header.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(a=>a.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+function showPanel(name, btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showTopic(idx, tab){
+  document.querySelectorAll('.topic-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.t-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('topic-'+idx).classList.add('active');
+  if(tab) tab.classList.add('active');
+}
+
+buildCards();
+buildDesarms();
+</script>
+
+</body>
+</html>
